@@ -58,5 +58,7 @@ test("long offers wrap inside the card and the digest stays selectable", () => {
   assert.match(rule("code"), /display:block/);
   assert.match(rule("code"), /user-select:all/);
   assert.doesNotMatch(css, /user-select:none|white-space:nowrap|overflow:hidden|text-overflow/);
-  assert.match(html, /name="viewport" content="width=device-width, initial-scale=1"/);
+  const viewport = html.match(/<meta name="viewport" content="([^"]*)"/)[1].split(/\s*,\s*/);
+  assert.ok(viewport.includes("width=device-width"));
+  assert.ok(viewport.includes("initial-scale=1"));
 });
