@@ -1,0 +1,10 @@
+name: Check companion
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test tests/contract.test.mjs
