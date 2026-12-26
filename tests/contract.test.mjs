@@ -20,3 +20,16 @@ test("uploads and notes post to the current session URL", () => {
   assert.match(forms[1], /textarea name="message"/);
   assert.doesNotMatch(html, /<script|<base|(?:src|href)="https?:/i);
 });
+
+test("data rights walkthrough keeps each consent choice separate and adds no controls", () => {
+  const rights = html.match(/<details>[\s\S]*?<\/details>/gi);
+  assert.equal(rights.length, 1);
+  const [walkthrough] = rights;
+  assert.match(walkthrough, /<summary>Your data rights<\/summary>/);
+  const choices = [...walkthrough.matchAll(/<li><b>([^<]+)<\/b>/g)].map((m) => m[1]);
+  assert.deepEqual(choices, ["Collect", "Publish", "Buyer access", "Training"]);
+  assert.match(walkthrough, /allow collection and refuse sale/);
+  assert.match(walkthrough, /buyer, purpose, content, duration or price needs another review/);
+  assert.match(walkthrough, /stop future access and ask a buyer to delete/);
+  assert.doesNotMatch(walkthrough, /<(?:form|input|button|textarea|select|a)\b/i);
+});
