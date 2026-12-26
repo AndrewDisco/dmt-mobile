@@ -4,14 +4,16 @@
 
 ## Reference versions
 
-| Platform | Browser | Picker |
-| --- | --- | --- |
-| iOS 18 | Safari 18 | Sheet with **Photo Library**, **Take Photo or Video** and **Choose File** (Files app). |
-| Android 15 | Chrome 131 or later | Chooser with camera, recorder and file apps. Android 13+ may show the system photo picker. |
+| Platform | Browser | Picker wording (reference example) | Verified on a device |
+| --- | --- | --- | --- |
+| iOS 18 | Safari 18 | Sheet with **Photo Library**, **Take Photo or Video** and **Choose File** (Files app). | Not yet |
+| Android 15 | Chrome 131 or later | Chooser with camera, recorder and file apps. Android 13+ may show the system photo picker. | Not yet |
 
-The template's file input has no `accept`, `capture` or `multiple` attribute, so each platform shows its full default picker and a single item is selected. These notes describe the stock pickers on the versions above. Picker wording differs between OS builds and browsers. If you check a path on a device, record the OS, browser and build in your PR.
+The template's file input has no `accept`, `capture` or `multiple` attribute, so each platform shows its full default picker and a single item is selected. The picker wording here and in the table below is a reference example for the stock pickers on the versions above, not a result verified on a device. It differs between OS builds and browsers. If you check a path on a device, record the OS, browser and build in your PR and update the last column.
 
 ## Source by source
+
+Menu and button names in this table are reference examples. None has been verified on a device yet.
 
 | Source | iOS (Safari) | Android (Chrome) | Notes |
 | --- | --- | --- | --- |
