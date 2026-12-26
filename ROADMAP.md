@@ -1,5 +1,7 @@
 # Mobile contributor roadmap
 
+**New:** [Personal data collection and sales](PERSONAL-DATA.md) covers the proposed seller journey, privacy boundaries, launch gates and 24 mobile work packages. The tasks below improve the existing companion.
+
 Claim the corresponding issue with a comment. Keep transfers explicit, desktop-approved and free of third-party services. Use a synthetic file or note in every example.
 
 | Track | Level | Task | Why | Acceptance check | Start here |

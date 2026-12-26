@@ -48,6 +48,10 @@ The [IPTO data network](https://www.ipto.ai) connects data contributors with peo
 | The desktop has no saved copy | Check whether the session expired or the save dialog was cancelled. Start a new session and resend if needed. |
 | A video is too large | Choose a shorter clip or move the original independently. Editing a file changes its fingerprint. |
 
+## Roadmap: selling personal data from your phone
+
+Our [mobile seller roadmap](PERSONAL-DATA.md) starts with a simple example: license weekly spending totals while keeping receipts private. Planned work includes selective collection, redaction, buyer-specific terms, fee previews, desktop approval, sandbox payments and withdrawal. These are future capabilities. The current companion handles selected uploads and offer viewing only.
+
 ## Build with us
 
 The companion is a small [HTML template](index.html). Preview it locally for layout work. Transfers need the desktop server. Its Rust handler inserts one optional offer at `<!--OFFER-->` and accepts `file` or `message` as multipart form data at the session URL.
