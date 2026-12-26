@@ -1,26 +1,65 @@
-# dmt-mobile
+<div align="center">
+  <img src="mark.svg" width="76" alt="">
+  <h1>dmt-mobile</h1>
+  <p><strong>Bring data from your phone into the IPTO data network, starting with your own desktop.</strong></p>
+  <p>Powered by <a href="https://www.ipto.ai">IPTO</a> · Browser companion · Alpha · <a href="LICENSE">MIT</a></p>
+  <p><a href="#send-your-first-item">Get started</a> · <a href="https://github.com/ipto-ai/dmt">Desktop</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/ipto-ai/dmt-mobile/releases">Releases</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
+</div>
 
-Powered by **IPTO** · [MIT licensed](LICENSE)
+<img align="right" src="screenshot.png" alt="dmt-mobile phone screen with a file picker and a separate message form" width="230">
 
-[Desktop app](https://github.com/ipto-ai/dmt) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/ipto-ai/dmt-mobile/releases) · [Contribute](CONTRIBUTING.md)
+## From the field to your library
 
-<img align="right" src="screenshot.png" alt="Phone upload and message controls" width="210">
+Imagine you are documenting a coastline. Your phone holds a photo of the tide line, a voice memo and a note about the weather. Your desktop holds the measurements. With dmt-mobile, you can bring those observations together before deciding what belongs in a dataset.
 
-Phone browser companion to **dmt**. Send photos, videos, voice recordings, documents, CSVs or messages and optionally view a desktop offer. The desktop owns the library and all selling decisions.
+**You choose each contribution.** Scan a QR code and send a file or a message from your browser. The desktop asks you to approve each item and choose where to save it. No app-store install, cloud drive or account is required.
 
-1. Connect both devices to the same trusted LAN or Tailscale network.
-2. In the desktop app, open **Mobile**, select the desktop IPv4 address and start a session.
-3. Scan the QR code. Choose a file up to 64 MiB or paste a message. The link works for five minutes or until sharing stops. Anyone with the link and network access can submit a file or read the selected offer.
-4. Approve and save or reject the pending item on the desktop. Keep your original. One file may wait in memory at a time; stopping the session discards it. Return to the form to send another item.
+The [IPTO data network](https://www.ipto.ai) connects data contributors with people, applications and AI agents that need permission to use data. **Sending an item to dmt keeps it between your devices.** You decide separately whether to offer it under a license.
 
-Use Tailscale for encrypted transport. LAN HTTP is plaintext. Never forward the port. Closing the share cannot erase copies already viewed.
+### What you can send
+
+| From your phone | On the desktop |
+| --- | --- |
+| Photo, clip or voice memo | Inspect size, fingerprint and supported media details. |
+| Field note or pasted message | Save as a text file and see line and character counts. |
+| CSV, document or exported file | Compare fingerprints and inspect supported CSVs for missing or duplicate data. |
 
 <br clear="right">
 
-## Development
+## Send your first item
 
-`index.html` is a dependency-free server-rendered template. Keep exactly one `<!--OFFER-->` marker. The desktop Rust server inserts escaped markup for a single offer. Both forms POST multipart data to the current session URL. Preserve the `file` and `message` field names.
+**Before you start:** Open [dmt on your desktop](https://github.com/ipto-ai/dmt#first-run). Connect both devices to the same trusted local network or Tailscale network. The desktop serves the phone interface directly.
 
-Copy the reviewed template into `src-tauri/mobile.html` in dmt and rebuild the desktop app. No sibling checkout is required at runtime. From the desktop checkout with Chrome and npm dependencies installed, run `cargo test --manifest-path src-tauri/Cargo.toml phone_browser_transfer -- --ignored` to test the template with a temporary loopback listener.
+1. **Desktop:** Open **Mobile → Find network addresses**. Select the desktop IPv4 address. Choose the Tailscale address for encrypted transport.
+2. **Desktop:** Leave **Upload only** selected and choose **Start session**. Optionally choose one offer to show its terms on the phone.
+3. **Phone:** Scan the QR code. Pick a file up to **64 MiB**, or paste a message. Tap the corresponding send button.
+4. **Desktop:** Select **Approve & save** and choose a destination, or **Reject**. A successful phone submission means the item is waiting for approval. Keep your original until you verify the save.
+5. **Repeat or finish:** Return to the form to send another item. Choose **Stop session** to close the connection and review your library.
 
-MIT licensed. See [LICENSE](LICENSE).
+> [!IMPORTANT]
+> Sessions last **five minutes**. Anyone with the link and network access can submit an item and read the selected offer. Keep the QR code private. LAN HTTP is unencrypted. Never forward the port. Check consent before sending messages, identifiable photos or recordings.
+
+## When something goes wrong
+
+| Symptom | What to check |
+| --- | --- |
+| The QR link won't open | Confirm the session is active and the selected address is reachable from the phone. Guest Wi-Fi may isolate devices. |
+| Desktop approval pending | Approve or reject the previous item. The inbox holds one submission at a time. |
+| The desktop has no saved copy | Check whether the session expired or the save dialog was cancelled. Start a new session and resend if needed. |
+| A video is too large | Choose a shorter clip or move the original independently. Editing a file changes its fingerprint. |
+
+## Build with us
+
+The companion is a small [HTML template](index.html). Preview it locally for layout work. Transfers need the desktop server. Its Rust handler inserts one optional offer at `<!--OFFER-->` and accepts `file` or `message` as multipart form data at the session URL.
+
+```sh
+node --test tests/contract.test.mjs
+```
+
+To test a change end to end, copy `index.html` into the desktop checkout as `src-tauri/mobile.html`. From that checkout, with Chrome and the desktop dependencies installed, run:
+
+```sh
+cargo test --manifest-path src-tauri/Cargo.toml phone_browser_transfer -- --ignored
+```
+
+See the [roadmap](ROADMAP.md), [good first issues](https://github.com/ipto-ai/dmt-mobile/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and [contribution guide](CONTRIBUTING.md). The MIT license covers the code. Contributors retain their own data rights.
