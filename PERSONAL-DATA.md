@@ -26,6 +26,16 @@ Imagine keeping a diary of household purchases. A researcher wants weekly spendi
 
 ## Mobile work packages
 
+Browse [all mobile seller tickets](https://github.com/ipto-ai/dmt-mobile/issues?q=is%3Aissue+label%3A%22personal+data%22). Start with [source compatibility](https://github.com/ipto-ai/dmt-mobile/issues/21) or [the consent walkthrough](https://github.com/ipto-ai/dmt-mobile/issues/34). For the first end-to-end demonstration, follow [the fictional diary scenario](https://github.com/ipto-ai/dmt-mobile/issues/44).
+
+| Phase | Mobile issues | Desktop dependencies |
+| --- | --- | --- |
+| A | [Collection and pairing](https://github.com/ipto-ai/dmt-mobile/issues?q=label%3A%22phase%3A+collection%22) | [Private inventory and access](https://github.com/ipto-ai/dmt/issues?q=label%3A%22phase%3A+collection%22) |
+| B | [Redaction and preview](https://github.com/ipto-ai/dmt-mobile/issues?q=label%3A%22phase%3A+preparation%22) | [Safe derivatives](https://github.com/ipto-ai/dmt/issues?q=label%3A%22phase%3A+preparation%22) |
+| C | [Pricing and buyer terms](https://github.com/ipto-ai/dmt-mobile/issues?q=label%3A%22phase%3A+licensing%22) | [Approval records](https://github.com/ipto-ai/dmt/issues?q=label%3A%22phase%3A+licensing%22) |
+| D | [Orders and receipts](https://github.com/ipto-ai/dmt-mobile/issues?q=label%3A%22phase%3A+settlement%22) | [Sandbox delivery and settlement](https://github.com/ipto-ai/dmt/issues?q=label%3A%22phase%3A+settlement%22) |
+| E | [Withdrawal, deletion and disputes](https://github.com/ipto-ai/dmt-mobile/issues?q=label%3A%22phase%3A+aftercare%22) | [Grant enforcement and retention](https://github.com/ipto-ai/dmt/issues?q=label%3A%22phase%3A+aftercare%22) |
+
 These are contributor tasks, not claims of availability. Each ID also identifies a GitHub issue. Dependencies use M for mobile and D for [desktop](https://github.com/ipto-ai/dmt/blob/main/docs/personal-data.md). Design and fixture work can start before dependencies ship.
 
 | ID | Phase | Task | User need | Deliverable | Acceptance and failure case | Depends on |
